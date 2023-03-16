@@ -14,7 +14,7 @@ set $down j
 set $up k
 set $right l
 # Your preferred terminal emulator
-set $term gnome-terminal
+set $term kgx
 set $term_alt alacritty
 
 # Load color scheme and host specific config
@@ -92,7 +92,7 @@ gaps outer 32
 # client.urgent              $color0 $background $foreground $color7 $background
 
 # Wallpaper
-#output * bg /usr/share/backgrounds/sway/Sway_Wallpaper_Blue_1920x1080.png fill
+output * bg /usr/share/backgrounds/sway/Sway_Wallpaper_Blue_2048x1536.png fill
 
 input * {
        repeat_delay 200
@@ -118,8 +118,8 @@ input * {
 # Example configuration:
 #
     exec swayidle -w \
-          timeout 180 "$lock --grace 5" \
-          timeout 300 'swaymsg "output * dpms off"' \
+          timeout 600 "$lock --grace 5" \
+          timeout 630 'swaymsg "output * dpms off"' \
                resume 'swaymsg "output * dpms on"' \
           before-sleep "$lock"
 #
@@ -178,6 +178,11 @@ input * {
     bindsym $mod+$down focus down
     bindsym $mod+$up focus up
     bindsym $mod+$right focus right
+
+    # Alt-tab style window switching
+    bindsym mod1+Tab exec "swaymsg [con_id=__focused__] focus next"
+    bindsym mod1+Shift+Tab exec "swaymsg [con_id=__focused__] focus prev"
+
     # Or use $mod+[up|down|left|right]
     bindsym $mod+Left focus left
     bindsym $mod+Down focus down
