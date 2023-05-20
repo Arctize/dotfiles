@@ -30,15 +30,15 @@ swaymsg client.unfocused         '#333333   #222222     #888888   #292d2e     #2
 # HACK: Swapping wallpaper on the fly requires setting up a new swaybg instance,
 # waiting for it to come up and then killing the previous one to have the new
 # instance come out to the front. swaybg cannot do better.
-DELAY=0.4
-prev_pid=$(pgrep swaybg)
-if [[ ${MODE} == "light" ]]; then
-    swaybg -i '/home/patrick/Pictures/wallpapers/macos/BigSur-Day.jpg' -m fill  &
-    # set_border_colors_light #TODO: better color palette
+# DELAY=0.4
+# prev_pid=$(pgrep swaybg)
+# if [[ ${MODE} == "light" ]]; then
+#     swaybg -i '/home/patrick/Pictures/wallpapers/macos/BigSur-Day.jpg' -m fill  &
+#     # set_border_colors_light #TODO: better color palette
 
-elif [[ ${MODE} == "dark" ]]; then
-    swaybg -i '/home/patrick/Pictures/wallpapers/macos/BigSur-Night.jpg' -m fill  &
-    # set_border_colors_dark
-fi
-sleep $DELAY
-[[ -z "${prev_pid}" ]] || kill $prev_pid
+# elif [[ ${MODE} == "dark" ]]; then
+#     swaybg -i '/home/patrick/Pictures/wallpapers/macos/BigSur-Night.jpg' -m fill  &
+#     # set_border_colors_dark
+# fi
+# sleep $DELAY
+# [[ -z "${prev_pid}" ]] || kill $prev_pid
