@@ -10,59 +10,27 @@ if not vim.loop.fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
--- Leader must be set before lazy
-vim.g.mapleader = ";"
-
 -- Plugins
+-- This is mostly a subset of https://www.lazyvim.org/plugins/ because the default set is overkill.
 require("lazy").setup({
-  -- Statusline
-  "vim-airline/vim-airline",
+  { "nvim-lualine/lualine.nvim", dependencies = { "nvim-tree/nvim-web-devicons" }, opts = {} },
 
-  -- Formatting
-  "Chiel92/vim-autoformat",
+  { 'nvim-mini/mini.pairs', version = '*' },
 
-  -- Undo tree
-  "mbbill/undotree",
+  { 'folke/which-key.nvim', event = "VeryLazy", opts = {} },
 
-  -- Colorschemes
-  "rafi/awesome-vim-colorschemes",
-  "blueshirts/darcula",
+  { "stevearc/conform.nvim", event = "BufWritePre", opts = { format_on_save = { lsp_fallback = true } } },
 
-  -- Completion
-  {
-    "Shougo/deoplete.nvim",
-    build = ":UpdateRemotePlugins",
-  },
+  { "neovim/nvim-lspconfig"},
 
-  -- Snippets
-  "SirVer/ultisnips",
-  "honza/vim-snippets",
+  { "nvim-tree/nvim-tree.lua", dependencies = { "nvim-tree/nvim-web-devicons" }, opts = {} },
 
-  -- Linting / make
-  "neomake/neomake",
+  { "stevearc/aerial.nvim", dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-tree/nvim-web-devicons" }, opts = {} },
 
-  -- File tree
-  {
-    "scrooloose/nerdtree",
-    cmd = "NERDTreeToggle",
-  },
-  "Xuyuanp/nerdtree-git-plugin",
-
-  -- LaTeX
-  {
-    "lervag/vimtex",
-    ft = { "tex", "latex" },
-  },
-
-  -- Java decompiler
-  "vim-scripts/JavaDecompiler.vim",
-
-  -- Tag browser
-  "majutsushi/tagbar",
+  { "nvim-treesitter/nvim-treesitter"},
 })
 
--- Colorscheme
-vim.cmd("colorscheme onedark")
+require('mini.pairs').setup()
 
 -- Options
 vim.opt.foldmethod = "marker"
@@ -94,32 +62,24 @@ end
 
 map("n", "<F5>",        ":UndotreeToggle<CR>")
 map("n", "<C-s>",       ":w<CR>")
-map("n", "<C-t>",       ":Autoformat<CR>")
+map("n", "<C-t>",       function() require("conform").format({ async = true, lsp_fallback = true }) end)
 map("n", "<leader>ec",  ":e $MYVIMRC<CR>")
 map("n", "<leader>sc",  ":source $MYVIMRC<CR>")
-map("n", "<Space>",     ":NERDTreeToggle<CR>")
-map("n", "<leader>tb",  ":TagbarToggle<CR>")
+map("n", "<Space>",     ":NvimTreeToggle<CR>")
+map("n", "<leader>tb",  ":AerialToggle<CR>")
 map("n", "<leader>n",   ":set number! number?<CR>")
 map("n", "<leader>w",   ":set wrap! wrap?<CR>")
 map("n", "<leader>bb",  "<C-^>")
 
--- Plugin config
-vim.g.airline_powerline_fonts = 1
-vim.g["deoplete#enable_at_startup"] = 1
-vim.g.vimtex_view_general_viewer = "zathura"
-
--- Neomake: run on write
-vim.fn["neomake#configure#automake"]("w")
-
--- Close Neovim if NERDTree is the last window
-vim.api.nvim_create_autocmd("BufEnter", {
+-- Close Neovim if nvim-tree is the last window
+vim.api.nvim_create_autocmd("QuitPre", {
   callback = function()
-    if vim.fn.winnr("$") == 1
-      and vim.bo.filetype == "nerdtree"
-      and vim.b.NERDTree ~= nil
-      and vim.b.NERDTree:isTabTree()
-    then
-      vim.cmd("quit")
+    local wins = vim.api.nvim_list_wins()
+    local real = vim.tbl_filter(function(w)
+      return vim.bo[vim.api.nvim_win_get_buf(w)].buftype == ""
+    end, wins)
+    if #real == 0 then
+      vim.cmd("NvimTreeClose")
     end
   end,
 })
