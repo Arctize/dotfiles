@@ -13,7 +13,7 @@ shopt -s histappend
 # For setting history length see HISTSIZE and HISTFILESIZE in bash(1)
 export HISTSIZE=-1
 export HISTFILESIZE=-1
-# http://superuser.com/questions/20900/bash-history-loss
+# https://superuser.com/questions/575479/bash-history-truncated-to-500-lines-on-each-login
 export HISTFILE=~/.bash_eternal_history
 
 # Check the window size after each command and, if necessary,
