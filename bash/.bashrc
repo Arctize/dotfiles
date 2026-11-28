@@ -187,3 +187,18 @@ up() {
   bind -x '"\C-l": clear'
   clear
 }
+
+# managed-claude-code: token-env
+[ -f "$HOME/.claude/.env" ] && . "$HOME/.claude/.env"
+
+export CLAUDE_CONFIG_DIR="$HOME/.claude-work"
+
+# Run Claude with personal configuration
+pclaude() {
+  env -u ANTHROPIC_API_KEY -u ANTHROPIC_BASE_URL \
+    CLAUDE_CONFIG_DIR="$HOME/.claude-personal" claude "$@"
+}
+pcode() {
+  env -u ANTHROPIC_API_KEY -u ANTHROPIC_BASE_URL \
+    CLAUDE_CONFIG_DIR="$HOME/.claude-personal" code "$@"
+}

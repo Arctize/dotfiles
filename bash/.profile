@@ -21,3 +21,6 @@ PATH="$HOME/bin:$HOME/.local/bin:$PATH"
 
 # cargo
 [ -f "$HOME/.cargo/env" ] && source "$HOME/.cargo/env"
+
+# managed-claude-code: token-env
+[ -f "$HOME/.claude/.env" ] && . "$HOME/.claude/.env"
