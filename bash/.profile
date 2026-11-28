@@ -10,17 +10,11 @@
 
 # if running bash
 if [ -n "$BASH_VERSION" ]; then
-  # include .bashrc if it exists
+  # include .bashrc if it exists; it also sets PATH (incl. nix, cargo, ~/bin)
   if [ -f "$HOME/.bashrc" ]; then
     . "$HOME/.bashrc"
   fi
 fi
-
-# set PATH so it includes user's private bin directories
-PATH="$HOME/bin:$HOME/.local/bin:$PATH"
-
-# cargo
-[ -f "$HOME/.cargo/env" ] && source "$HOME/.cargo/env"
 
 # managed-claude-code: token-env
 [ -f "$HOME/.claude/.env" ] && . "$HOME/.claude/.env"

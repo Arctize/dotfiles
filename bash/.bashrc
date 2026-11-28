@@ -1,5 +1,44 @@
 #!/bin/bash
 
+# PATH: the single place it's set. Runs for non-interactive shells too
+# (`ssh host cmd`); ~/.profile just sources this file.
+#
+# Nix daemon profile (Determinate installer or distro package). /etc/profile
+# normally sources it, but non-login shells and `ssh host cmd` don't. Its
+# once-per-shell guard (__ETC_PROFILE_NIX_SOURCED) is exported, so a parent that
+# set the flag but lost PATH would make it a no-op: key on PATH instead.
+for f in /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh /etc/profile.d/nix-daemon.sh; do
+  if [[ -f $f && :$PATH: != *:/nix/var/nix/profiles/default/bin:* ]]; then
+    unset __ETC_PROFILE_NIX_SOURCED
+    . "$f"
+  fi
+done
+
+# home-manager session variables. On non-NixOS it also
+# sources nix.sh, which prepends ~/.nix-profile/bin, so it must run before the
+# reordering below.
+[[ -f ~/.nix-profile/etc/profile.d/hm-session-vars.sh ]] &&
+  . ~/.nix-profile/etc/profile.d/hm-session-vars.sh
+
+# User dirs, lowest precedence first: each one is moved to the front (and
+# deduplicated), so the order is fixed no matter what the parent passed in and
+# nested shells don't pile up entries. Result: ~/bin > ~/.local/bin > nix >
+# cargo > npm > system.
+__path_front() {
+  [[ -d $1 ]] || return 0
+  PATH=":$PATH:"
+  while [[ $PATH == *":$1:"* ]]; do PATH=${PATH//":$1:"/:}; done
+  PATH=${PATH#:}
+  PATH=${PATH%:}
+  PATH="$1${PATH:+:$PATH}"
+}
+for d in ~/.npm-global/bin ~/.cargo/bin ~/.nix-profile/bin ~/.local/bin ~/bin; do
+  __path_front "$d"
+done
+unset -f __path_front
+unset d f
+export PATH
+
 # If not running interactively, don't do anything
 [[ $- != *i* ]] && return
 
