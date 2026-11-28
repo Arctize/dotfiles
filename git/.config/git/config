@@ -1,0 +1,41 @@
+[pull]
+	ff = only
+[fetch]
+	parallel = 8
+	prune = true
+[push]
+	useForceIfIncludes = true
+[init]
+	defaultBranch = main
+[rerere]
+	enabled = true
+
+[diff]
+	tool = meld
+[merge]
+	tool = meld
+[difftool "vscode"]
+	cmd = code --wait --diff $LOCAL $REMOTE
+
+# Resolved via git's exec path, so it works on any distro
+[credential]
+	helper = libsecret
+
+[filter "lfs"]
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
+
+[commit]
+	gpgsign = true
+[gpg]
+	format = ssh
+[gpg "ssh"]
+	allowedSignersFile = ~/.ssh/allowed_signers
+
+# Identity and other personal settings, kept out of the public repo
+# (gitignored, synced between machines with the rest of the dotfiles).
+# Included last so it can override anything above.
+[include]
+	path = private

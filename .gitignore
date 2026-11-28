@@ -11,4 +11,5 @@ mpd/.mpd/playlists
 nvim/.config/nvim/.netrwhist
 ranger/.config/ranger/history
 ranger/.config/ranger/tagged
+git/.config/git/private
 hypr/.config/hypr/scripts/alttab/preview.png
