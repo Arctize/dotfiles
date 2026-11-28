@@ -113,6 +113,13 @@ function setprompt() {
 PROMPT_DIRTRIM=3
 PROMPT_COMMAND=setprompt
 
+__reset_term_modes() {
+  # mouse tracking (1000/1002/1003), SGR/urxvt encoding (1006/1015),
+  # focus events (1004), pop kitty keyboard protocol, show cursor
+  printf '\e[?1000l\e[?1002l\e[?1003l\e[?1006l\e[?1015l\e[?1004l\e[<u\e[?25h'
+}
+PROMPT_COMMAND="__reset_term_modes${PROMPT_COMMAND:+;$PROMPT_COMMAND}"
+
 # Colored GCC warnings and errors
 export GCC_COLORS='error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quote=01'
 
