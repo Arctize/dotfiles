@@ -195,6 +195,14 @@ export CLAUDE_CONFIG_DIR="$HOME/.claude-work"
 
 command -v direnv >/dev/null && eval "$(direnv hook bash)"
 
+# Block suspend while an interactive SSH login shell is alive
+if [[ -n $SSH_CONNECTION && $SHLVL -eq 1 && $- == *i* ]]; then
+  systemd-run --user --quiet --collect --unit="ssh-inhibit-$$" \
+    systemd-inhibit --what=sleep:idle --mode=block \
+    --who="ssh session" --why="SSH session from ${SSH_CONNECTION%% *}" \
+    tail --pid=$$ -f /dev/null 2>/dev/null
+fi
+
 # Run Claude with personal configuration
 pclaude() {
   env -u ANTHROPIC_API_KEY -u ANTHROPIC_BASE_URL \
