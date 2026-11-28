@@ -193,6 +193,8 @@ up() {
 
 export CLAUDE_CONFIG_DIR="$HOME/.claude-work"
 
+command -v direnv >/dev/null && eval "$(direnv hook bash)"
+
 # Run Claude with personal configuration
 pclaude() {
   env -u ANTHROPIC_API_KEY -u ANTHROPIC_BASE_URL \
