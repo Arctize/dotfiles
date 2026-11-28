@@ -140,6 +140,7 @@ alias ll='ls -lh'
 alias la='ls -A'
 alias l='ls -CF'
 alias gipfl='git push --force-with-lease' # 🥐
+alias lg=lazygit
 
 # Enable programmable completion features (you don't need to enable
 # this, if it's already enabled in /etc/bash.bashrc and /etc/profile
